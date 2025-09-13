@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>NutriLingua - Belajar Gizi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f3f8ff; }
+    .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    h1 { text-align: center; color: #2b6cb0; }
+    .btn { display: inline-block; padding: 10px 20px; margin: 10px 0; border-radius: 8px; border: none; cursor: pointer; font-size: 16px; }
+    .btn-primary { background: #2b6cb0; color: white; }
+    .btn-secondary { background: #48bb78; color: white; }
+    .hidden { display: none; }
+    .quiz-option { display: block; background: #edf2f7; margin: 8px 0; padding: 10px; border-radius: 8px; cursor: pointer; }
+    .correct { background: #9ae6b4 !important; }
+    .wrong { background: #feb2b2 !important; }
+    #score { font-size: 20px; font-weight: bold; text-align: center; margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <h1>🍎 NutriLingua</h1>
+  
+  <div id="lesson" class="card">
+    <h2>Pelajaran 1: 5 Kelompok Makanan</h2>
+    <p>Ada 5 kelompok makanan utama yang perlu kita konsumsi setiap hari:</p>
+    <ul>
+      <li>Karbohidrat (nasi, roti, jagung)</li>
+      <li>Protein (ikan, telur, kacang-kacangan)</li>
+      <li>Lemak sehat (alpukat, kacang, minyak zaitun)</li>
+      <li>Vitamin & Mineral (buah, sayur)</li>
+      <li>Susu & olahannya (sumber kalsium)</li>
+    </ul>
+    <button class="btn btn-primary" onclick="startQuiz()">Mulai Kuis ➡️</button>
+  </div>
+  
+  <div id="quiz" class="card hidden">
+    <h2>Kuis: 5 Kelompok Makanan</h2>
+    <p id="question">Pertanyaan akan muncul di sini</p>
+    <div id="options"></div>
+  </div>
+  
+  <div id="result" class="card hidden">
+    <h2>🎉 Selesai!</h2>
+    <p id="score"></p>
+    <p id="badge"></p>
+    <button class="btn btn-secondary" onclick="restart()">Ulangi Pelajaran 🔄</button>
+  </div>
+  
+  <script>
+    const questions = [
+      {
+        q: "Nasi, roti, jagung termasuk kelompok?",
+        options: ["Protein", "Karbohidrat", "Vitamin"],
+        answer: "Karbohidrat"
+      },
+      {
+        q: "Sayur dan buah banyak mengandung?",
+        options: ["Vitamin & Mineral", "Lemak", "Protein"],
+        answer: "Vitamin & Mineral"
+      },
+      {
+        q: "Telur dan ikan adalah sumber?",
+        options: ["Karbohidrat", "Protein", "Gula"],
+        answer: "Protein"
+      }
+    ];
+    
+    let current = 0;
+    let score = 0;
+    
+    function startQuiz() {
+      document.getElementById('lesson').classList.add('hidden');
+      document.getElementById('quiz').classList.remove('hidden');
+      loadQuestion();
+    }
+    
+    function loadQuestion() {
+      if (current >= questions.length) return endQuiz();
+      const q = questions[current];
+      document.getElementById('question').innerText = q.q;
+      const optionsDiv = document.getElementById('options');
+      optionsDiv.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('div');
+        btn.innerText = opt;
+        btn.className = 'quiz-option';
+        btn.onclick = () => checkAnswer(btn, opt);
+        optionsDiv.appendChild(btn);
+      });
+    }
+    
+    function checkAnswer(el, answer) {
+      const q = questions[current];
+      if (answer === q.answer) {
+        el.classList.add('correct');
+        score++;
+      } else {
+        el.classList.add('wrong');
+      }
+      setTimeout(() => {
+        current++;
+        loadQuestion();
+      }, 800);
+    }
+    
+    function endQuiz() {
+      document.getElementById('quiz').classList.add('hidden');
+      document.getElementById('result').classList.remove('hidden');
+      document.getElementById('score').innerText = `Skor kamu: ${score}/${questions.length}`;
+      document.getElementById('badge').innerText = score === questions.length ? "🏅 Badge: Ahli Gizi Pemula!" : "Terus belajar ya 💪";
+    }
+    
+    function restart() {
+      current = 0;
+      score = 0;
+      document.getElementById('result').classList.add('hidden');
+      document.getElementById('lesson').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
